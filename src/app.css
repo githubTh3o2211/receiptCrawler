@@ -1,0 +1,249 @@
+@import '@fontsource-variable/gabarito/wght.css';
+
+/*
+ * Der gedeckte Tisch: Jedes Rezept ist ein Teller (Plate.svelte).
+ * Liegt Besteck daneben, ist es gespeichert. Das dunkelgrüne Band ist die Woche.
+ */
+:root {
+	color-scheme: light;
+
+	--table: #e4f0de;
+	--green: #14432c;
+	--green-light: #1f6b45;
+	--check: rgb(127 190 122 / 0.38);
+	--orange: #e8651a;
+	--butter: #ffd257;
+	--white: #ffffff;
+
+	--rule: 1.5px solid color-mix(in srgb, var(--green) 18%, transparent);
+	--gutter: clamp(1rem, 3vw, 2rem);
+	--width: 77.5rem;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--table);
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	min-height: 100vh;
+	font: 400 1.125rem/1.4 'Gabarito Variable', system-ui, sans-serif;
+	color: var(--green);
+}
+
+main {
+	flex: 1;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+	margin: 0;
+}
+
+ul,
+ol {
+	padding: 0;
+	list-style: none;
+}
+
+h1,
+h2,
+h3 {
+	font-weight: 700;
+	line-height: 1.12;
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+h1 {
+	font-size: clamp(2.75rem, 7vw, 5.75rem);
+	font-weight: 800;
+	line-height: 1;
+	hyphens: auto;
+}
+
+h2 {
+	font-size: 2.125rem;
+}
+
+h3 {
+	font-size: 1.625rem;
+}
+
+a {
+	color: inherit;
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.2em;
+}
+
+button,
+input {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+	background: none;
+	border: 0;
+	padding: 0;
+}
+
+:focus-visible {
+	outline: 3px solid var(--green);
+	outline-offset: 3px;
+}
+
+.page {
+	width: 100%;
+	max-width: var(--width);
+	margin-inline: auto;
+	padding: 3rem var(--gutter) 4rem;
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	padding: 0.25rem 1.375rem;
+	border: 2px solid var(--green);
+	border-radius: 1.375rem;
+	background: var(--green);
+	color: var(--white);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.button:hover {
+	background: var(--green-light);
+	border-color: var(--green-light);
+}
+
+.button.quiet {
+	background: transparent;
+	color: var(--green);
+}
+
+.button.quiet:hover {
+	background: var(--green);
+	border-color: var(--green);
+	color: var(--white);
+}
+
+.link {
+	min-height: 2.75rem;
+	text-decoration: underline;
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.2em;
+}
+
+.link:hover {
+	text-decoration-thickness: 3px;
+}
+
+.panel {
+	background: var(--white);
+	border-radius: 1.75rem;
+}
+
+.notice {
+	padding: 1rem 1.5rem;
+	border: 2px solid var(--orange);
+	border-radius: 1.375rem;
+	background: var(--white);
+	font-weight: 600;
+}
+
+/* Das Band der Woche. */
+.band {
+	background: var(--green);
+	color: var(--white);
+}
+
+.band > div {
+	max-width: var(--width);
+	margin-inline: auto;
+	padding: 2.5rem var(--gutter) 3rem;
+}
+
+.band :focus-visible {
+	outline-color: var(--butter);
+}
+
+.band .button {
+	background: var(--butter);
+	border-color: var(--butter);
+	color: var(--green);
+}
+
+.band .button:hover {
+	background: var(--white);
+	border-color: var(--white);
+}
+
+/* Ein Platz am Tisch, an dem noch nichts steht. */
+.seat {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	aspect-ratio: 1;
+	border: 3px dashed color-mix(in srgb, currentColor 40%, transparent);
+	border-radius: 50%;
+	text-decoration: none;
+}
+
+a.seat:hover {
+	border-color: currentColor;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+@media print {
+	html {
+		background: none;
+	}
+
+	nav,
+	aside,
+	.no-print {
+		display: none !important;
+	}
+
+	h1 {
+		font-size: 2.5rem !important;
+	}
+
+	.page {
+		padding: 0;
+	}
+}

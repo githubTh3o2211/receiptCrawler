@@ -1,0 +1,35 @@
+{
+	"name": "kuechenbon",
+	"version": "1.0.0",
+	"private": true,
+	"license": "GPL-3.0-only",
+	"type": "module",
+	"imports": {
+		"#lib/*": "./src/lib/*"
+	},
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"start": "node --env-file-if-exists=.env scripts/start.ts",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "node scripts/test.ts"
+	},
+	"devDependencies": {
+		"@fontsource-variable/gabarito": "^5.3.1",
+		"@sveltejs/adapter-node": "^6.0.7",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@types/node": "^26.6.12",
+		"svelte": "^5.60.2",
+		"svelte-check": "^4.7.9",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2"
+	},
+	"dependencies": {
+		"htmlparser2": "^12.0.0"
+	}
+}
